@@ -2,10 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Linkedin } from 'lucide-react';
 import '../styles/About.css';
-import alineImg from '../assets/aline1.jpeg';
-import yvesImg from '../assets/yves.jpg';
-import blaiseImg from '../assets/blaise.jpg';
-import princeImg from '../assets/prince.jpg';
+import alineImg from '../assets/team/aline1.jpeg';
+import yvesImg from '../assets/team/yves.jpg';
+import blaiseImg from '../assets/team/blaise.jpg';
+import princeImg from '../assets/team/prince.jpg';
 
 const members = [
   { name: 'Umugwaneza Aline', role: 'Founder & Graphic Designer', description: 'Founded ByteFlow and leads its visual identity, shaping thoughtful graphic design and creative direction for the brand.', image: alineImg },

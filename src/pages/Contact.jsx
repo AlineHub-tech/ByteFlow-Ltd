@@ -24,7 +24,18 @@ const Contact = () => {
 
   useEffect(() => {
     const service = searchParams.get('service');
-    if (service) setFormData((current) => ({ ...current, service }));
+    const project = searchParams.get('project');
+    if (service || project) {
+      setFormData((current) => ({
+        ...current,
+        ...(service ? { service } : {}),
+        ...(project ? {
+          project: service === 'Client testimonial'
+            ? 'I would like to share feedback about my experience working with ByteFlow.'
+            : `Project inquiry: ${project}`
+        } : {})
+      }));
+    }
   }, [searchParams]);
 
   const handleChange = (e) => {
