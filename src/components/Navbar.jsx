@@ -1,20 +1,33 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import LogoImg from '../assets/logo.jpg';
 import '../styles/Navbar.css';
 
 const links = [
   { to: '/', label: 'Home', end: true },
   { to: '/services', label: 'Services' },
-  { to: '/portfolio', label: 'Our work' },
   { to: '/team', label: 'Our team' },
   { to: '/about', label: 'About' },
   { to: '/blog', label: 'Insights' }
 ];
 
+const workLinks = [
+  { to: '/our-work/graphic-design', label: 'Graphic Design' },
+  { to: '/our-work/client-designs', label: 'Client Designs' },
+  { to: '/our-work/web-projects', label: 'Web Projects' },
+  { to: '/our-work/reels-videos', label: 'Reels & Videos' }
+];
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isWorkOpen, setIsWorkOpen] = useState(false);
+  const { pathname } = useLocation();
+  const isWorkActive = pathname === '/portfolio' || pathname.startsWith('/our-work');
+  const closeNavigation = () => {
+    setIsOpen(false);
+    setIsWorkOpen(false);
+  };
 
   useEffect(() => {
     document.body.classList.toggle('menu-open', isOpen);
@@ -23,7 +36,10 @@ const Navbar = () => {
 
   useEffect(() => {
     const closeOnEscape = (event) => {
-      if (event.key === 'Escape') setIsOpen(false);
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        setIsWorkOpen(false);
+      }
     };
     window.addEventListener('keydown', closeOnEscape);
     return () => window.removeEventListener('keydown', closeOnEscape);
@@ -32,7 +48,7 @@ const Navbar = () => {
   return (
     <header className={`site-header${isOpen ? ' menu-is-open' : ''}`}>
       <nav className="site-nav container" aria-label="Main navigation">
-        <Link to="/" className="site-brand" onClick={() => setIsOpen(false)} aria-label="ByteFlow Ltd home">
+        <Link to="/" className="site-brand" onClick={closeNavigation} aria-label="ByteFlow Ltd home">
           <img src={LogoImg} alt="" className="site-brand-mark" />
           <span className="site-brand-copy">
             <strong>ByteFlow<span> Ltd</span></strong>
@@ -59,23 +75,49 @@ const Navbar = () => {
           </div>
           <div className="site-nav-links">
             {links.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.end}
-                className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}
-                onClick={() => setIsOpen(false)}
-              >
-                {link.label}
-              </NavLink>
+              <React.Fragment key={link.to}>
+                <NavLink
+                  to={link.to}
+                  end={link.end}
+                  className={({ isActive }) => `site-nav-link${isActive ? ' is-active' : ''}`}
+                  onClick={closeNavigation}
+                >
+                  {link.label}
+                </NavLink>
+                {link.to === '/services' && (
+                  <div className={`site-nav-work-group${isWorkOpen ? ' is-open' : ''}`}>
+                    <button
+                      type="button"
+                      className={`site-nav-link site-nav-work-toggle${isWorkActive ? ' is-active' : ''}`}
+                      onClick={() => setIsWorkOpen((open) => !open)}
+                      aria-expanded={isWorkOpen}
+                      aria-controls="our-work-menu"
+                    >
+                      OUR WORK <ChevronDown size={15} aria-hidden="true" />
+                    </button>
+                    <div className="site-nav-work-menu" id="our-work-menu">
+                      {workLinks.map((workLink) => (
+                        <NavLink
+                          key={workLink.to}
+                          to={workLink.to}
+                          className={({ isActive: linkIsActive }) => `site-nav-work-link${linkIsActive ? ' is-active' : ''}`}
+                          onClick={closeNavigation}
+                        >
+                          {workLink.label}
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </React.Fragment>
             ))}
           </div>
-          <Link to="/contact" className="site-nav-cta" onClick={() => setIsOpen(false)}>
+          <Link to="/contact" className="site-nav-cta" onClick={closeNavigation}>
             Start a project <ArrowUpRight size={16} />
           </Link>
         </div>
       </nav>
-      {isOpen && <button className="nav-backdrop" onClick={() => setIsOpen(false)} aria-label="Close navigation" />}
+      {isOpen && <button className="nav-backdrop" onClick={closeNavigation} aria-label="Close navigation" />}
     </header>
   );
 };
