@@ -13,9 +13,10 @@ The ByteFlow website introduces the company, explains its services, showcases se
 
 ## What the website includes
 
-- **Home** — introduces ByteFlow, its creative and technology services, selected reels, and project inquiry links.
+- **Home** — introduces ByteFlow, its services, featured projects, partner artwork, honest testimonial invitation, and case-study summaries.
 - **Services** — explains graphic design and branding, web development, photography and videography, and digital creative solutions.
-- **Our work** — presents selected project examples and seven video reels. Reels play directly on the website, with a link to ByteFlow on Instagram.
+- **OUR WORK** — a concise overview of Graphic Design, Client Designs, Web Projects, and Reels & Videos, with dedicated collection pages. Galleries use progressive “See more” controls; visitors can search, filter, inspect project details and live sites, enlarge designs, and play videos on the site.
+- **Home case studies and testimonials** — highlights selected projects and invites client feedback without publishing unverified testimonials.
 - **Our team** — introduces the people and roles behind ByteFlow.
 - **About** — shares the company story, mission, vision, and values.
 - **Insights** — publishes articles about websites, branding, SEO, media, and related digital topics.
@@ -76,9 +77,9 @@ The production build is written to `dist/`.
 
 ```text
 src/
-├── assets/       # Logo, team portraits, project images, and video reels
+├── assets/       # Logo, team portraits, graphics, client designs, project images, and video reels
 ├── components/   # Navbar, footer, and floating quick-help actions
-├── data/         # Blog article content
+├── data/         # Portfolio project and blog article content
 ├── pages/        # Home, services, portfolio, team, about, blog, and contact pages
 └── styles/       # Shared design system and page/component styles
 ```
@@ -87,8 +88,8 @@ src/
 
 - **Team profiles:** update the member details and image imports in `src/pages/Team.jsx`.
 - **Services:** update the service descriptions and included offerings in `src/pages/Services.jsx`.
-- **Project gallery and reels:** update the project and reel lists in `src/pages/Portfolio.jsx`. Add image or video files to `src/assets/` and import them in that file. Reel captions currently identify the clips by number rather than describing specific video contents.
-- **Homepage reel previews:** update the selected reel list in `src/pages/Home.jsx`.
+- **Portfolio assets:** add graphic images to `src/assets/graphics/`, partner artwork to `src/assets/client/`, and MP4 videos to `src/assets/reels/`; the galleries discover these files automatically. Update graphic title/category mappings in `src/pages/Portfolio.jsx` and partner attribution in `src/data/clientDesigns.js`. Add website projects with their verified descriptions, live URLs, and services in `src/data/portfolioData.js`, alongside matching screenshots in `src/assets/project/`. Only publish genuine client feedback with permission.
+- **Homepage content:** update featured projects, partner artwork, case-study selections, and hero reel previews in `src/pages/Home.jsx`. Do not add unverified client challenges, testimonials, or outcomes.
 - **Blog articles:** update the article data in `src/data/blogData.jsx`.
 - **Contact details and social accounts:** update the relevant links in `src/components/Footer.jsx`, `src/components/FloatingActions.jsx`, and `src/pages/Contact.jsx`.
 
