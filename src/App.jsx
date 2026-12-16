@@ -35,6 +35,10 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
           <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/our-work/graphic-design" element={<Portfolio view="graphics" />} />
+          <Route path="/our-work/client-designs" element={<Portfolio view="clients" />} />
+          <Route path="/our-work/web-projects" element={<Portfolio view="projects" />} />
+          <Route path="/our-work/reels-videos" element={<Portfolio view="reels" />} />
           <Route path="/about" element={<About />} />
           <Route path="/team" element={<Team />} />
           <Route path="/contact" element={<Contact />} />
