@@ -13,6 +13,7 @@ const links = [
 ];
 
 const workLinks = [
+  { to: '/our-work', label: 'All Work' },
   { to: '/our-work/graphic-design', label: 'Graphic Design' },
   { to: '/our-work/client-designs', label: 'Client Designs' },
   { to: '/our-work/web-projects', label: 'Web Projects' },
@@ -23,7 +24,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isWorkOpen, setIsWorkOpen] = useState(false);
   const { pathname } = useLocation();
-  const isWorkActive = pathname === '/portfolio' || pathname.startsWith('/our-work');
+  const isWorkActive = pathname.startsWith('/our-work');
   const closeNavigation = () => {
     setIsOpen(false);
     setIsWorkOpen(false);
