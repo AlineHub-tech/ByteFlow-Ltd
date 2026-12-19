@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowDown,
@@ -10,34 +10,38 @@ import {
   ExternalLink,
   Palette,
   Play,
-  Quote,
   Video
 } from 'lucide-react';
 import '../styles/Home.css';
 import introReel from '../assets/reels/introreel.mp4';
 import aboutReel from '../assets/reels/aboutreel.mp4';
 import introReel2 from '../assets/reels/introreel2.mp4';
+import creativeReel from '../assets/reels/reel2.mp4';
 import { projects } from '../data/portfolioData';
 import { clientDesigns } from '../data/clientDesigns';
 
 const services = [
   {
     title: 'Graphic Design',
+    target: '/services#service-graphic-design',
     description: 'Brand identities and visual materials that help businesses communicate clearly.',
     icon: <Palette size={20} />
   },
   {
     title: 'Web Development',
+    target: '/services#service-web-development',
     description: 'Responsive websites and digital products designed around real customer needs.',
     icon: <Code2 size={20} />
   },
   {
     title: 'Photography',
+    target: '/services#service-photography-videography',
     description: 'Professional photography that gives brands considered, memorable visual content.',
     icon: <Camera size={20} />
   },
   {
     title: 'Videography',
+    target: '/services#service-photography-videography',
     description: 'Video content and visual storytelling for brands, projects, and campaigns.',
     icon: <Video size={20} />
   }
@@ -53,24 +57,56 @@ const featuredProjects = ['Imena Moves Kidz', 'ABT Hub System', 'OneTopCoffee']
   .map((title) => projects.find((project) => project.title === title))
   .filter(Boolean);
 
-const caseStudyProjects = ['Chivucha Investment', 'LifeOS System']
+const highlightedProjects = ['Chivucha Investment', 'LifeOS System']
   .map((title) => projects.find((project) => project.title === title))
   .filter(Boolean);
 
-const featuredPartners = [
-  'Kigali Bites',
-  'OneTopCoffee',
-  'Kigeli Resto',
-  'Bella Fashion House',
-  'Buy & Get',
-  'Chivucha Investment'
-]
-  .map((name) => clientDesigns.find((design) => design.clientName === name))
-  .filter(Boolean);
+const featuredPartners = clientDesigns
+  .filter((design) => design.clientName && design.logo)
 
 const shortDescription = (description) => (
   description.length > 148 ? `${description.slice(0, 145).trimEnd()}…` : description
 );
+
+const HomeReelVideo = ({ src, name }) => {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    const startPlayback = () => {
+      const playback = video.play();
+      if (playback) {
+        playback.catch((error) => {
+          if (error.name === 'NotAllowedError') video.controls = true;
+          else if (error.name !== 'AbortError') console.error(`Unable to play ${name}`, error);
+        });
+      }
+    };
+
+    video.muted = true;
+    if (video.readyState >= 3) startPlayback();
+    else video.addEventListener('canplay', startPlayback, { once: true });
+
+    return () => video.removeEventListener('canplay', startPlayback);
+  }, [name, src]);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      muted
+      defaultMuted
+      autoPlay
+      loop
+      playsInline
+      preload="auto"
+      aria-label={`${name} video preview`}
+      onError={(event) => console.error(`Failed to load ${name}`, event.currentTarget.error)}
+    />
+  );
+};
 
 const Home = () => (
   <div className="home-page">
@@ -83,7 +119,7 @@ const Home = () => (
             We help businesses build stronger brands, useful websites, and visual stories that connect with people.
           </p>
           <div className="home-hero-actions">
-            <Link to="/portfolio" className="button button-quiet">Explore Our Work <ArrowUpRight size={17} /></Link>
+            <Link to="/our-work" className="button button-quiet">Explore Our Work <ArrowUpRight size={17} /></Link>
             <Link to="/contact" className="button button-primary">Get Started <ArrowRight size={17} /></Link>
           </div>
           <div className="home-hero-note"><Check size={15} /> Design, technology, and storytelling in one team</div>
@@ -91,13 +127,13 @@ const Home = () => (
 
         <div className="hero-reel-composition" aria-label="ByteFlow introduction and creative video previews">
           <div className="hero-reel-main">
-            <video src={homeReels[0].video} muted autoPlay loop playsInline preload="metadata" aria-label={`${homeReels[0].name} video preview`} />
+            <HomeReelVideo src={homeReels[0].video} name={homeReels[0].name} />
             <span className="hero-reel-label"><Play size={13} fill="currentColor" /> {homeReels[0].name}</span>
           </div>
           <div className="hero-reel-side">
             {homeReels.slice(1).map((reel, index) => (
               <div className="hero-reel-mini" key={reel.name} style={{ animationDelay: `${index * 140}ms` }}>
-                <video src={reel.video} muted loop playsInline preload="metadata" aria-label={`${reel.name} preview`} />
+                <HomeReelVideo src={reel.video} name={reel.name} />
                 <span>{reel.name}</span>
               </div>
             ))}
@@ -113,12 +149,12 @@ const Home = () => (
         <div className="section-heading">
           <span className="eyebrow">About ByteFlow</span>
           <h2>Creative thinking.<br /><span>Practical technology.</span></h2>
-          <p>ByteFlow Ltd is a creative and technology company based in Kigali, Rwanda. We bring design, development, and visual storytelling together to help businesses present their ideas clearly.</p>
+          <p>ByteFlow Ltd combines creative design, technology, and visual storytelling to help businesses communicate clearly and grow.</p>
           <Link to="/about" className="text-link">Learn more about ByteFlow <ArrowRight size={16} /></Link>
         </div>
         <div className="home-about-visual">
-          <img src={projects.find((project) => project.title === 'OneTopCoffee')?.image} alt="OneTopCoffee website project preview" loading="lazy" decoding="async" />
-          <span>Creative work, made for real businesses.</span>
+          <HomeReelVideo src={creativeReel} name="ByteFlow creative reel" />
+          <span>Creative thinking, brought to life.</span>
         </div>
       </div>
     </section>
@@ -135,10 +171,10 @@ const Home = () => (
         <div className="home-service-grid">
           {services.map((service, index) => (
             <article className="home-service-card" key={service.title} style={{ '--card-index': index }}>
-              <div className="home-service-icon">{service.icon}</div>
+              <div className="home-service-icon" aria-hidden="true">{service.icon}</div>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
-              <Link to="/services" aria-label={`Learn about ${service.title}`}><ArrowUpRight size={18} /></Link>
+              <Link to={service.target} aria-label={`Learn about ${service.title}`}><ArrowUpRight size={18} /></Link>
             </article>
           ))}
         </div>
@@ -152,7 +188,7 @@ const Home = () => (
             <span className="eyebrow">Featured projects</span>
             <h2>Selected digital<br /><span>experiences.</span></h2>
           </div>
-          <Link to="/our-work/web-projects" className="text-link">View all projects <ArrowRight size={16} /></Link>
+          <Link to="/our-work/web-projects" className="text-link home-view-all-projects">View all projects <ArrowRight size={16} /></Link>
         </div>
         <div className="home-featured-grid">
           {featuredProjects.map((project) => (
@@ -172,9 +208,11 @@ const Home = () => (
                   <Link to={`/our-work/web-projects?project=${encodeURIComponent(project.title)}`} className="text-link">
                     Project details <ArrowRight size={15} />
                   </Link>
-                  <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.title} live website`}>
-                    <ExternalLink size={16} />
-                  </a>
+                  {project.url && (
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="home-live-link">
+                      Visit live website <ExternalLink size={14} />
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
@@ -189,38 +227,28 @@ const Home = () => (
           <div>
             <span className="eyebrow">Our clients & partners</span>
             <h2>Good work is<br /><span>collaborative.</span></h2>
-            <p>Partner identities shown in the supplied collaboration artwork.</p>
+            <p>Selected brands ByteFlow has supported across creative and digital projects.</p>
           </div>
           <Link to="/our-work/client-designs" className="text-link">Explore client designs <ArrowRight size={16} /></Link>
         </div>
-        <div className="home-partner-grid">
-          {featuredPartners.map((partner) => (
-            <article className="home-partner-card" key={partner.clientName}>
-              <div className="home-partner-art">
-                <img src={partner.image} alt={`${partner.clientName} and ByteFlow partner artwork`} loading="lazy" decoding="async" />
+        <div className="home-partner-card">
+          <div className="home-partner-marquee">
+            <div className="home-partner-track">
+              <div className="home-partner-set">
+                {featuredPartners.map((partner) => (
+                  <div className="home-partner-logo" key={partner.clientName} title={partner.clientName}>
+                    <img src={partner.logo} alt={`${partner.clientName} logo`} decoding="async" />
+                  </div>
+                ))}
               </div>
-              <h3>{partner.clientName}</h3>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section className="home-testimonials-section section-space">
-      <div className="container">
-        <div className="section-heading">
-          <span className="eyebrow">Testimonials</span>
-          <h2>Trust is built<br /><span>through good work.</span></h2>
-          <p>We publish client feedback only when it is genuine and approved for sharing.</p>
-        </div>
-        <div className="home-testimonials-empty">
-          <Quote size={21} aria-hidden="true" />
-          <div>
-            <h3>Client stories are being gathered.</h3>
-            <p>No approved testimonial was available to publish. If you have worked with ByteFlow, you can share your feedback with our team.</p>
-            <Link to="/contact?service=Client%20testimonial&project=Client%20testimonial" className="text-link">
-              Share your experience <ArrowRight size={15} />
-            </Link>
+              <div className="home-partner-set home-partner-set-duplicate" aria-hidden="true">
+                {featuredPartners.map((partner) => (
+                  <div className="home-partner-logo" key={partner.clientName}>
+                    <img src={partner.logo} alt="" decoding="async" />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -230,14 +258,14 @@ const Home = () => (
       <div className="container">
         <div className="section-heading section-heading-row">
           <div>
-            <span className="eyebrow">Case studies</span>
-            <h2>Selected work,<br /><span>clearly explained.</span></h2>
-            <p>Project descriptions and services below come from available project information. Client challenge statements and verified outcomes were not provided.</p>
+            <span className="eyebrow">Project highlights</span>
+            <h2>A closer look at<br /><span>selected work.</span></h2>
+            <p>Factual summaries of selected platforms and the services they include.</p>
           </div>
           <Link to="/our-work/web-projects" className="text-link">Browse web projects <ArrowRight size={16} /></Link>
         </div>
         <div className="home-case-study-grid">
-          {caseStudyProjects.map((project) => (
+          {highlightedProjects.map((project) => (
             <article className="home-case-study-card" key={project.title}>
               <div className="home-case-study-heading">
                 <span>{project.category}</span>
@@ -245,7 +273,7 @@ const Home = () => (
               </div>
               <div className="home-case-study-content">
                 <div>
-                  <span className="home-case-study-label">Project overview</span>
+                  <span className="home-case-study-label">Project summary</span>
                   <p>{shortDescription(project.description)}</p>
                 </div>
                 <div>
@@ -265,14 +293,6 @@ const Home = () => (
       </div>
     </section>
 
-    <section className="home-final-cta">
-      <div className="container final-cta-inner">
-        <span className="eyebrow">Start a project</span>
-        <h2>Have an idea?<br />Let&apos;s make it happen.</h2>
-        <p>Tell us what you have in mind. We&apos;re ready to help bring your vision to life.</p>
-        <Link to="/contact" className="button button-light">Get started <ArrowRight size={17} /></Link>
-      </div>
-    </section>
   </div>
 );
 

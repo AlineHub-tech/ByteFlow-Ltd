@@ -6,6 +6,7 @@ import '../styles/Services.css';
 const services = [
   {
     number: '01',
+    id: 'service-graphic-design',
     title: 'Graphic Design & Branding',
     description: 'We create visual identities and branded materials that communicate who you are, attract attention, and stay memorable.',
     includes: ['Logo design & brand identity', 'Flyers, posters & social media', 'Business stationery & profiles', 'Packaging & campaign design'],
@@ -13,6 +14,7 @@ const services = [
   },
   {
     number: '02',
+    id: 'service-web-development',
     title: 'Web Development',
     description: 'We design and build responsive websites that make it easier for people to understand your business and take action.',
     includes: ['Business & portfolio websites', 'E-commerce & landing pages', 'Custom web applications', 'Website redesign & maintenance'],
@@ -20,6 +22,7 @@ const services = [
   },
   {
     number: '03',
+    id: 'service-photography-videography',
     title: 'Photography & Videography',
     description: 'We produce visual content that tells your story, showcases your work, and helps your audience connect with your brand.',
     includes: ['Portrait, product & event photography', 'Corporate photography', 'Promotional videos & reels', 'Video editing'],
@@ -58,7 +61,12 @@ const Services = () => (
       </div>
       <div className="services-list">
         {services.map((service, index) => (
-          <article className="service-detail-card" key={service.number} style={{ '--card-index': index }}>
+          <article
+            className="service-detail-card"
+            id={service.id}
+            key={service.number}
+            style={{ '--card-index': index }}
+          >
             <div className="service-detail-number">{service.number}</div>
             <div className="service-detail-icon">{service.icon}</div>
             <div className="service-detail-copy">
