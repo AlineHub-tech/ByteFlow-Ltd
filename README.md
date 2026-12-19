@@ -13,10 +13,10 @@ The ByteFlow website introduces the company, explains its services, showcases se
 
 ## What the website includes
 
-- **Home** — introduces ByteFlow, its services, featured projects, partner artwork, honest testimonial invitation, and case-study summaries.
+- **Home** — introduces ByteFlow, its services, featured projects, partner logos, factual project highlights, and a clear project inquiry CTA.
 - **Services** — explains graphic design and branding, web development, photography and videography, and digital creative solutions.
 - **OUR WORK** — a concise overview of Graphic Design, Client Designs, Web Projects, and Reels & Videos, with dedicated collection pages. Galleries use progressive “See more” controls; visitors can search, filter, inspect project details and live sites, enlarge designs, and play videos on the site.
-- **Home case studies and testimonials** — highlights selected projects and invites client feedback without publishing unverified testimonials.
+- **Project highlights** — summarizes selected work without presenting incomplete information as a case study or publishing unverified feedback.
 - **Our team** — introduces the people and roles behind ByteFlow.
 - **About** — shares the company story, mission, vision, and values.
 - **Insights** — publishes articles about websites, branding, SEO, media, and related digital topics.
@@ -89,7 +89,9 @@ src/
 - **Team profiles:** update the member details and image imports in `src/pages/Team.jsx`.
 - **Services:** update the service descriptions and included offerings in `src/pages/Services.jsx`.
 - **Portfolio assets:** add graphic images to `src/assets/graphics/`, partner artwork to `src/assets/client/`, and MP4 videos to `src/assets/reels/`; the galleries discover these files automatically. Update graphic title/category mappings in `src/pages/Portfolio.jsx` and partner attribution in `src/data/clientDesigns.js`. Add website projects with their verified descriptions, live URLs, and services in `src/data/portfolioData.js`, alongside matching screenshots in `src/assets/project/`. Only publish genuine client feedback with permission.
-- **Homepage content:** update featured projects, partner artwork, case-study selections, and hero reel previews in `src/pages/Home.jsx`. Do not add unverified client challenges, testimonials, or outcomes.
+- **Homepage content:** update featured projects, partner artwork, project highlights, and hero reel previews in `src/pages/Home.jsx`. Do not add unverified client challenges, testimonials, or outcomes.
+- **Partner marks:** standalone partner logos are cropped from the supplied collaboration designs into `src/assets/partners/`; update those crops only from original client-approved artwork.
+- **Page metadata:** update page titles and descriptions in `src/components/SeoMetadata.jsx`; the shared organization details are in `index.html`.
 - **Blog articles:** update the article data in `src/data/blogData.jsx`.
 - **Contact details and social accounts:** update the relevant links in `src/components/Footer.jsx`, `src/components/FloatingActions.jsx`, and `src/pages/Contact.jsx`.
 
@@ -104,7 +106,6 @@ The portfolio is currently maintained as content in the React application; there
 - **Location:** Kigali, Rwanda
 - **Instagram:** [@byteflow_ltd](https://www.instagram.com/byteflow_ltd)
 - **Facebook:** [ByteFlow Ltd](https://www.facebook.com/profile.php?id=61588130300960)
-- **LinkedIn:** [A Better-T Solutions](https://www.linkedin.com/company/a-better-t-solutions/)
 
 ---
 
